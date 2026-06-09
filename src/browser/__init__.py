@@ -1,0 +1,1 @@
+"""Browser module for MCP client integration."""

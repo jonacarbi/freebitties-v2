@@ -1,0 +1,60 @@
+browser:
+  headless: false
+  timeout: 30
+  user_agent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+  
+automation:
+  max_retries: 3
+  retry_delay: 5
+  cloudflare_timeout: 300
+  roll_interval: 3600
+  
+  # Human-like behavior settings
+  human_behavior:
+    enabled: true
+    daily_sleep:
+      enabled: true
+      start_hour: 23  # 11 PM UTC-3 (2 AM UTC)
+      end_hour: 8     # 8 AM UTC-3 (11 AM UTC)
+      duration_hours_min: 6
+      duration_hours_max: 9
+    random_actions:
+      enabled: true
+      pre_roll_delay_min: 0
+      pre_roll_delay_max: 9
+      post_roll_delay_min: 0
+      post_roll_delay_max: 4.5
+      mouse_clicks: true
+      page_scrolling: true
+      scroll_distance_min: 100
+      scroll_distance_max: 800
+  
+selectors:
+  roll_button: "#free_play_form_button"
+  time_remaining: "#time_remaining"
+  balance: "#balance"
+  cloudflare_container: "#freeplay_form_cf_turnstile"
+  
+cloudflare:
+  indicators:
+    - "just a moment"
+    - "checking your browser"
+    - "please wait while we check your browser"
+    - "verifying you are human"
+    - "cloudflare ray id"
+    - "turnstile"
+  
+  strategies:
+    - wait_for_manual_solve
+    - attempt_automated_solve
+    - refresh_and_retry
+    
+logging:
+  level: "INFO"
+  format: "json"
+  rotation: "daily"
+  
+telegram:
+  enabled: false
+  parse_mode: "HTML"
+  disable_notification: false

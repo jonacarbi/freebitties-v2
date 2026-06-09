@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  freebitcoin-bot:
+    build: .
+    container_name: freebitcoin-bot-mcp
+    restart: unless-stopped
+    environment:
+      - BROWSER_HEADLESS=true
+      - DEBUG_MODE=false
+      - LOG_LEVEL=INFO
+    volumes:
+      - ./config:/app/config
+      - ./logs:/app/logs
+      - ./browser_data:/app/browser_data
+    networks:
+      - bot-network
+    healthcheck:
+      test: ["CMD", "python", "-c", "import requests; requests.get('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+networks:
+  bot-network:
+    driver: bridge
